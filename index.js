@@ -41,6 +41,4 @@ app.use("/api/v1/report/", require("./routes/report.router"));
 
 app.use("/api/v1/admin", require("./routes/admin.router"));
 
-// app.listen(port, (_) => console.log(`server started at port: ${port}`));
-
-module.exports = app;
+app.listen(port, (_) => console.log(`server started at port: ${port}`));
