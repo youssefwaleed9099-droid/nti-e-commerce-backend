@@ -10,7 +10,17 @@ exports.getCartForUser = async (req, res) => {
     if (!myCart) {
       return res.status(404).json({ message: "Cart not found" });
     }
-    res.status(200).json({ message: "Show cart", data: myCart });
+
+    const cartData = myCart.toObject();
+    cartData.items.forEach((item) => {
+      if (item.product && item.priceWhenAdded !== item.product.price) {
+        item.isPriceChanged = true;
+      } else {
+        item.isPriceChanged = false;
+      }
+    });
+
+    res.status(200).json({ message: "Show cart", data: cartData });
   } catch (err) {
     console.log(err);
     res.status(500).json({ error: err.message });
