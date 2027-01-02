@@ -33,6 +33,19 @@ const orederSchema = new mongoose.Schema(
       ],
       default: "Pending",
     },
+    paymentMethod: {
+      type: string,
+      required: true,
+    },
+    paymentStatus: {
+      type: string,
+      required: true,
+      enum: ["Pending", "Paid", "Failed"],
+    },
+    paymentRefrence: {
+      type: string,
+      required: true,
+    },
   },
   { timestamps: true },
 );
